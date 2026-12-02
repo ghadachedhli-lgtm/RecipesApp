@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Neutral Minimal Palette -->
+    <color name="colorPrimary">#2C2C2C</color>
+    <color name="colorPrimaryDark">#1A1A1A</color>
+    <color name="colorAccent">#4A90E2</color>
+    <color name="colorBackground">#F5F5F5</color>
+    <color name="colorText">#2C2C2C</color>
+    <color name="colorTextSecondary">#757575</color>
+    <color name="colorDanger">#EF5350</color>
+    <color name="colorCardBg">#FFFFFF</color>
+    <color name="colorSurface">#FAFAFA</color>
+</resources>

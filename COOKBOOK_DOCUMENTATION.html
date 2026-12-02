@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CookBook App - Complete Project Documentation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #007bff;
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .header p {
+            color: #666;
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        .toc {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        .toc h2 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .toc li {
+            margin: 5px 0;
+        }
+        .toc a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        .section {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+        .section h1, .section h2, .section h3 {
+            color: #007bff;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+        .section h1 {
+            font-size: 2em;
+        }
+        .section h2 {
+            font-size: 1.5em;
+        }
+        .section h3 {
+            font-size: 1.2em;
+        }
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        .checklist li {
+            margin: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        .checklist li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+        .architecture-diagram {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 20px;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .stat-card h4 {
+            margin: 0 0 10px 0;
+            color: #007bff;
+        }
+        .page-break {
+            page-break-before: always;
+        }
+        @media print {
+            body {
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            .section {
+                page-break-inside: avoid;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>CookBook App</h1>
+        <p>Complete Project Documentation</p>
+        <p><strong>Version 1.0.0 | May 2026</strong></p>
+    </div>
+
+    <div class="toc">
+        <h2>Table of Contents</h2>
+        <ul>
+            <li><a href="#1-project-overview">1. Project Overview</a></li>
+            <li><a href="#2-technical-specifications">2. Technical Specifications</a></li>
+            <li><a href="#3-functional-requirements">3. Functional Requirements</a></li>
+            <li><a href="#4-database-schema">4. Database Schema</a></li>
+            <li><a href="#5-system-architecture">5. System Architecture</a></li>
+            <li><a href="#6-file-structure-guide">6. File Structure Guide</a></li>
+            <li><a href="#7-features-and-functionalities">7. Features and Functionalities</a></li>
+            <li><a href="#8-presentation-guide">8. Presentation Guide</a></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h1 id="1-project-overview">1. Project Overview</h1>
+        
+        <h2>1.1 Project Name</h2>
+        <p>CookBook - Mobile Recipe Management Application</p>
+
+        <h2>1.2 Project Objective</h2>
+        <p>Develop a comprehensive Android mobile application for recipe management, allowing users to create, view, edit, share, and rate recipes with a focus on Tunisian cuisine and international dishes.</p>
+
+        <h2>1.3 Target Audience</h2>
+        <ul class="checklist">
+            <li>Home cooking enthusiasts</li>
+            <li>Recipe collectors</li>
+            <li>Tunisian cuisine lovers</li>
+            <li>Users seeking meal inspiration</li>
+            <li>Food bloggers and content creators</li>
+        </ul>
+
+        <h2>1.4 Project Status</h2>
+        <div class="highlight">
+            <strong>Status:</strong> ✅ Complete<br>
+            <strong>Version:</strong> 1.0.0<br>
+            <strong>Last Updated:</strong> May 2026
+        </div>
+    </div>
+
+    <div class="section">
+        <h1 id="2-technical-specifications">2. Technical Specifications</h1>
+
+        <h2>2.1 Platform</h2>
+        <ul>
+            <li><strong>Operating System:</strong> Android</li>
+            <li><strong>Minimum SDK Version:</strong> API 21 (Android 5.0)</li>
+            <li><strong>Target SDK Version:</strong> API 33 (Android 13)</li>
+            <li><strong>Programming Language:</strong> Java</li>
+            <li><strong>IDE:</strong> Android Studio</li>
+        </ul>
+
+        <h2>2.2 Architecture</h2>
+        <ul>
+            <li><strong>Pattern:</strong> MVC (Model-View-Controller)</li>
+            <li><strong>Database:</strong> SQLite (Android Room alternative)</li>
+            <li><strong>Image Storage:</strong> Local drawable resources</li>
+            <li><strong>Authentication:</strong> Session-based login system</li>
+        </ul>
+
+        <h2>2.3 Core Technologies</h2>
+        <ul>
+            <li><strong>UI Framework:</strong> Android XML Layouts</li>
+            <li><strong>Database:</strong> SQLiteOpenHelper</li>
+            <li><strong>Image Loading:</strong> Android Resources</li>
+            <li><strong>Navigation:</strong> Intents and Activities</li>
+            <li><strong>Data Persistence:</strong> SQLite Database</li>
+            <li><strong>Session Management:</strong> SharedPreferences</li>
+        </ul>
+
+        <h2>2.4 Performance Requirements</h2>
+        <ul>
+            <li><strong>Startup Time:</strong> &lt; 3 seconds</li>
+            <li><strong>Database Operations:</strong> &lt; 500ms for CRUD operations</li>
+            <li><strong>Image Loading:</strong> &lt; 1 second for cached images</li>
+            <li><strong>Memory Usage:</strong> &lt; 100MB for normal usage</li>
+        </ul>
+
+        <h2>2.5 Security Requirements</h2>
+        <ul>
+            <li><strong>Data Protection:</strong> Local database encryption</li>
+            <li><strong>Password Security:</strong> Hashed password storage</li>
+            <li><strong>Session Management:</strong> Secure token handling</li>
+            <li><strong>Input Validation:</strong> Prevent SQL injection</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h1 id="3-functional-requirements">3. Functional Requirements</h1>
+
+        <h2>3.1 User Management</h2>
+        <ul class="checklist">
+            <li><strong>User Registration:</strong> Create new user accounts with email validation</li>
+            <li><strong>User Authentication:</strong> Secure login/logout functionality</li>
+            <li><strong>Profile Management:</strong> View and edit user profiles</li>
+            <li><strong>Session Persistence:</strong> Maintain login state</li>
+            <li><strong>Logout Functionality:</strong> Secure session termination</li>
+        </ul>
+
+        <h2>3.2 Recipe Management</h2>
+        <ul class="checklist">
+            <li><strong>Recipe Creation:</strong> Add new recipes with images, ingredients, and steps</li>
+            <li><strong>Recipe Viewing:</strong> Browse recipes by category</li>
+            <li><strong>Recipe Editing:</strong> Modify existing recipes</li>
+            <li><strong>Recipe Deletion:</strong> Remove user-created recipes</li>
+            <li><strong>Recipe Search:</strong> Find recipes by title or ingredients</li>
+            <li><strong>Recipe Rating:</strong> Rate recipes with 1-5 stars</li>
+            <li><strong>Recipe Favorites:</strong> Mark and view favorite recipes</li>
+        </ul>
+
+        <h2>3.3 Recipe Categories</h2>
+        <ul>
+            <li><strong>Main Course:</strong> 10 recipes with images</li>
+            <li><strong>Breakfast:</strong> 10 recipes with images</li>
+            <li><strong>Dessert:</strong> 10 recipes with images</li>
+            <li><strong>Tunisian:</strong> 10 recipes with images</li>
+            <li><strong>Healthy:</strong> 10 recipes with images</li>
+            <li><strong>Asian:</strong> 10 recipes with images</li>
+        </ul>
+
+        <h2>3.4 Image Management</h2>
+        <ul>
+            <li><strong>Recipe Images:</strong> 60 high-quality food images</li>
+            <li><strong>Image Categories:</strong> Organized by recipe type</li>
+            <li><strong>Fallback Images:</strong> Placeholder for missing images</li>
+            <li><strong>Image Display:</strong> Optimized for mobile viewing</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h1 id="4-database-schema">4. Database Schema</h1>
+
+        <h2>4.1 Users Table</h2>
+        <div class="code-block">CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT UNIQUE NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    password TEXT NOT NULL
+);</div>
+
+        <h2>4.2 Recipes Table</h2>
+        <div class="code-block">CREATE TABLE recipes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    category TEXT,
+    ingredients TEXT,
+    steps TEXT,
+    prepTime INTEGER DEFAULT 0,
+    rating REAL DEFAULT 0,
+    isFavorite INTEGER DEFAULT 0,
+    imageUri TEXT,
+    ownerUsername TEXT
+);</div>
+
+        <h2>4.3 Data Models</h2>
+
+        <h3>Recipe Model</h3>
+        <div class="code-block">public class Recipe {
+    private int id;
+    private String title;
+    private String category;
+    private String ingredients;
+    private String steps;
+    private int prepTime;
+    private float rating;
+    private int isFavorite;
+    private String imageUri;
+    private String ownerUsername;
+}</div>
+
+        <h3>User Model</h3>
+        <div class="code-block">public class User {
+    private int id;
+    private String username;
+    private String email;
+    private String password;
+}</div>
+    </div>
+
+    <div class="section page-break">
+        <h1 id="5-system-architecture">5. System Architecture</h1>
+
+        <h2>5.1 High-Level Architecture</h2>
+        <div class="architecture-diagram">┌─────────────────────────────────────────────────────────────┐
+│                    Presentation Layer                       │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────┐ │
+│  │ MainActivity│ │LoginActivity│ │DetailActivity│ │Profile  │ │
+│  │             │ │             │ │             │ │Activity │ │
+│  └─────────────┘ └─────────────┘ └─────────────┘ └─────────┘ │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    Business Layer                            │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────┐ │
+│  │RecipeAdapter│ │SessionManager│ │Image Loader │ │Validator│ │
+│  │             │ │             │ │             │ │         │ │
+│  └─────────────┘ └─────────────┘ └─────────────┘ └─────────┘ │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                     Data Layer                               │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────┐ │
+│  │DatabaseHelper│ │ Recipe Model│ │  User Model │ │SharedPreferences│ │
+│  │             │ │             │ │             │ │         │ │
+│  └─────────────┘ └─────────────┘ └─────────────┘ └─────────┘ │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   Storage Layer                             │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────┐ │
+│  │SQLite Database│ │Drawable     │ │Internal     │ │External │ │
+│  │             │ │Resources     │ │Storage      │ │Storage  │ │
+│  └─────────────┘ └─────────────┘ └─────────────┘ └─────────┘ │
+└─────────────────────────────────────────────────────────────┘</div>
+
+        <h2>5.2 MVC Pattern Implementation</h2>
+
+        <h3>Model Layer</h3>
+        <ul>
+            <li><strong>Purpose:</strong> Data representation and business logic</li>
+            <li><strong>Components:</strong>
+                <ul>
+                    <li>Recipe.java: Recipe data structure</li>
+                    <li>User.java: User data structure</li>
+                </ul>
+            </li>
+            <li><strong>Responsibilities:</strong>
+                <ul>
+                    <li>Data validation</li>
+                    <li>Business rules</li>
+                    <li>Data encapsulation</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>View Layer</h3>
+        <ul>
+            <li><strong>Purpose:</strong> User interface and presentation</li>
+            <li><strong>Components:</strong>
+                <ul>
+                    <li>XML Layout files</li>
+                    <li>Activities and Fragments</li>
+                    <li>UI Components (Buttons, TextViews, etc.)</li>
+                </ul>
+            </li>
+            <li><strong>Responsibilities:</strong>
+                <ul>
+                    <li>Display data to users</li>
+                    <li>Capture user input</li>
+                    <li>Handle UI events</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Controller Layer</h3>
+        <ul>
+            <li><strong>Purpose:</strong> Handle user interactions and coordinate between Model and View</li>
+            <li><strong>Components:</strong>
+                <ul>
+                    <li>Activity classes</li>
+                    <li>Adapter classes</li>
+                    <li>Event handlers</li>
+                </ul>
+            </li>
+            <li><strong>Responsibilities:</strong>
+                <ul>
+                    <li>Process user input</li>
+                    <li>Update Model</li>
+                    <li>Refresh View</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h2>5.3 Data Flow Architecture</h2>
+
+        <h3>User Authentication Flow</h3>
+        <div class="code-block">User Input → LoginActivity → Validation → DatabaseHelper → SessionManager → MainActivity
+     │              │              │              │              │              │
+  Credentials   Form Validation  User Lookup   Session Store   UI Navigation</div>
+
+        <h3>Recipe Management Flow</h3>
+        <div class="code-block">Recipe Action → Activity → DatabaseHelper → SQLite Database → UI Update
+     │            │           │              │              │
+  User Input   Controller   Data Layer   Storage Layer   View Update</div>
+
+        <h3>Image Loading Flow</h3>
+        <div class="code-block">Recipe Data → RecipeAdapter → Image URI Resolution → Drawable Resources → ImageView Display
+     │            │              │                      │              │
+  Image URI   Data Binding   Resource Mapping   Asset Loading   UI Display</div>
+
+        <h2>5.4 Security Architecture</h2>
+        <ul>
+            <li><strong>Password Hashing:</strong> Secure password storage</li>
+            <li><strong>Session Management:</strong> SharedPreferences for session data</li>
+            <li><strong>Input Validation:</strong> Prevent SQL injection</li>
+            <li><strong>Data Isolation:</strong> User-specific recipe ownership</li>
+        </ul>
+
+        <h2>5.5 Performance Architecture</h2>
+        <ul>
+            <li><strong>Memory Management:</strong> Efficient image loading and caching</li>
+            <li><strong>Database Optimization:</strong> Indexing and query optimization</li>
+            <li><strong>UI Performance:</strong> RecyclerView and View Holder pattern</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h1 id="6-file-structure-guide">6. File Structure Guide</h1>
+
+        <h2>6.1 Project Directory Structure</h2>
+        <div class="code-block">CookBookFull - Copie/
+├── app/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/example/cookbookapp/
+│   │   │   │   ├── activities/           # UI Activities
+│   │   │   │   ├── adapters/            # RecyclerView Adapters
+│   │   │   │   ├── database/            # Database Management
+│   │   │   │   └── models/              # Data Models
+│   │   │   ├── res/
+│   │   │   │   ├── drawable/            # Images and Drawables
+│   │   │   │   ├── layout/              # XML Layout Files
+│   │   │   │   ├── values/              # Resources (strings, colors, etc.)
+│   │   │   │   └── menu/                # Menu Resources
+│   │   │   └── AndroidManifest.xml      # App Manifest
+│   │   └── test/                        # Test Files
+│   ├── build.gradle                     # Module Build Configuration
+│   └── proguard-rules.pro              # ProGuard Rules
+├── gradle/                              # Gradle Configuration
+├── build.gradle                        # Project Build Configuration
+└── CAHIER_DE_CHARGE.md                  # Project Documentation</div>
+
+        <h2>6.2 Java Source Files - Key Components</h2>
+
+        <h3>Activities Package (/activities/)</h3>
+        <ul>
+            <li><strong>MainActivity.java:</strong> Main entry point and home screen</li>
+            <li><strong>LoginActivity.java:</strong> User authentication</li>
+            <li><strong>RegisterActivity.java:</strong> New user registration</li>
+            <li><strong>RecipeDetailActivity.java:</strong> Display detailed recipe information</li>
+            <li><strong>AddRecipeActivity.java:</strong> Create new recipes</li>
+            <li><strong>EditRecipeActivity.java:</strong> Modify existing recipes</li>
+            <li><strong>ProfileActivity.java:</strong> User profile management</li>
+        </ul>
+
+        <h3>Adapters Package (/adapters/)</h3>
+        <ul>
+            <li><strong>RecipeAdapter.java:</strong> RecyclerView adapter for recipe lists</li>
+        </ul>
+
+        <h3>Database Package (/database/)</h3>
+        <ul>
+            <li><strong>DatabaseHelper.java:</strong> SQLite database management</li>
+            <li><strong>SessionManager.java:</strong> User session management</li>
+        </ul>
+
+        <h3>Models Package (/models/)</h3>
+        <ul>
+            <li><strong>Recipe.java:</strong> Recipe data model</li>
+            <li><strong>User.java:</strong> User data model</li>
+        </ul>
+
+        <h2>6.3 Resource Files</h2>
+
+        <h3>Drawable Resources (/res/drawable/)</h3>
+        <ul>
+            <li><strong>Recipe Images (60 total):</strong> Professional food photography</li>
+            <li><strong>UI Icons:</strong> App icons, backgrounds, and interface elements</li>
+        </ul>
+
+        <h3>Layout Resources (/res/layout/)</h3>
+        <ul>
+            <li><strong>Main Layouts:</strong> Activity layouts for each screen</li>
+            <li><strong>Component Layouts:</strong> Reusable UI components</li>
+        </ul>
+
+        <h3>Value Resources (/res/values/)</h3>
+        <ul>
+            <li><strong>strings.xml:</strong> Text strings and labels</li>
+            <li><strong>colors.xml:</strong> Color definitions</li>
+            <li><strong>styles.xml:</strong> Theme and style definitions</li>
+            <li><strong>dimens.xml:</strong> Dimension values</li>
+        </ul>
+
+        <h2>6.4 File Count Summary</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Java Files</h4>
+                <p><strong>12</strong></p>
+            </div>
+            <div class="stat-card">
+                <h4>Layout Files</h4>
+                <p><strong>9</strong></p>
+            </div>
+            <div class="stat-card">
+                <h4>Drawable Resources</h4>
+                <p><strong>60+ images + 5 icons</strong></p>
+            </div>
+            <div class="stat-card">
+                <h4>Resource Files</h4>
+                <p><strong>4</strong></p>
+            </div>
+            <div class="stat-card">
+                <h4>Configuration Files</h4>
+                <p><strong>3</strong></p>
+            </div>
+            <div class="stat-card">
+                <h4>Total Project Size</h4>
+                <p><strong>~25MB</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section page-break">
+        <h1 id="7-features-and-functionalities">7. Features and Functionalities</h1>
+
+        <h2>7.1 Core Features Overview</h2>
+
+        <h3>User Management System</h3>
+        <ul class="checklist">
+            <li>User Registration with email validation</li>
+            <li>Secure Login with password-based authentication</li>
+            <li>Session Management with persistent login state</li>
+            <li>Profile Management for viewing and editing user profiles</li>
+            <li>Logout Functionality for secure session termination</li>
+        </ul>
+
+        <h3>Recipe Management System</h3>
+        <ul class="checklist">
+            <li>Recipe Creation with images, ingredients, and steps</li>
+            <li>Recipe Viewing by category browsing</li>
+            <li>Recipe Editing for modifying existing recipes</li>
+            <li>Recipe Deletion for user-created recipes</li>
+            <li>Recipe Search by title or ingredients</li>
+            <li>Recipe Rating with 1-5 star rating system</li>
+            <li>Recipe Favorites for marking and viewing favorite recipes</li>
+        </ul>
+
+        <h3>Content Management</h3>
+        <ul class="checklist">
+            <li>60 Pre-loaded Recipes with rich content</li>
+            <li>6 Recipe Categories with organized structure</li>
+            <li>High-Quality Images with professional food photography</li>
+            <li>Detailed Instructions with step-by-step cooking guides</li>
+            <li>Ingredient Lists with complete information</li>
+            <li>Preparation Time estimates for each recipe</li>
+        </ul>
+
+        <h2>7.2 Recipe Categories (60 Total Recipes)</h2>
+
+        <h3>Main Course (10 Recipes)</h3>
+        <ul>
+            <li>Grilled Salmon</li>
+            <li>Beef Wellington</li>
+            <li>Chicken Parmesan</li>
+            <li>Lamb Chops</li>
+            <li>Duck Confit</li>
+            <li>Ribeye Steak</li>
+            <li>Mediterranean Pasta (replaced Pork Tenderloin)</li>
+            <li>Veal Marsala</li>
+            <li>Seafood Paella</li>
+            <li>Osso Buco</li>
+        </ul>
+
+        <h3>Breakfast (10 Recipes)</h3>
+        <ul>
+            <li>French Toast</li>
+            <li>Eggs Benedict</li>
+            <li>Pancakes</li>
+            <li>Omelette</li>
+            <li>Breakfast Burrito</li>
+            <li>Waffles</li>
+            <li>Breakfast Casserole</li>
+            <li>Quiche Lorraine</li>
+            <li>Smoothie Bowl</li>
+            <li>Shakshuka</li>
+        </ul>
+
+        <h3>Dessert (10 Recipes)</h3>
+        <ul>
+            <li>Tiramisu</li>
+            <li>Crème Brûlée</li>
+            <li>Cheesecake</li>
+            <li>Chocolate Mousse</li>
+            <li>Panna Cotta</li>
+            <li>Baklava</li>
+            <li>Lava Cake</li>
+            <li>Fruit Tart</li>
+            <li>Ice Cream Sundae</li>
+            <li>Rice Pudding</li>
+        </ul>
+
+        <h3>Tunisian (10 Recipes)</h3>
+        <ul>
+            <li>Couscous Royal</li>
+            <li>Brik</li>
+            <li>Lablabi</li>
+            <li>Mechouia Salad</li>
+            <li>Makroudh</li>
+            <li>Ojja</li>
+            <li>Kamounia</li>
+            <li>zgougou (renamed from "Zgougou M'semmen")</li>
+            <li>Chakchouka</li>
+            <li>Sfaxienne Pizza</li>
+        </ul>
+
+        <h3>Healthy (10 Recipes)</h3>
+        <ul>
+            <li>Quinoa Bowl</li>
+            <li>Grilled Chicken Salad</li>
+            <li>Green Smoothie</li>
+            <li>Baked Salmon with Vegetables</li>
+            <li>Buddha Bowl</li>
+            <li>Lentil Soup</li>
+            <li>Zucchini Noodles</li>
+            <li>Chia Seed Pudding</li>
+            <li>Stuffed Bell Peppers</li>
+            <li>Greek Yogurt Parfait</li>
+        </ul>
+
+        <h3>Asian (10 Recipes)</h3>
+        <ul>
+            <li>Pad Thai</li>
+            <li>Sushi Rolls</li>
+            <li>Chicken Tikka Masala</li>
+            <li>Pho Soup</li>
+            <li>Kung Pao Chicken</li>
+            <li>Dim Sum</li>
+            <li>Thai Green Curry</li>
+            <li>Bibimbap</li>
+            <li>Ramen</li>
+            <li>Spring Rolls</li>
+        </ul>
+
+        <h2>7.3 Feature Implementation Status</h2>
+
+        <h3>✅ Completed Features</h3>
+        <ul class="checklist">
+            <li>User authentication system</li>
+            <li>Recipe CRUD operations</li>
+            <li>Image integration (60 images)</li>
+            <li>Rating system</li>
+            <li>Favorites functionality</li>
+            <li>Search capabilities</li>
+            <li>Category organization</li>
+            <li>User profile management</li>
+            <li>Database management</li>
+            <li>Session management</li>
+        </ul>
+
+        <h3>🔄 In Progress Features</h3>
+        <ul>
+            <li>Recipe sharing functionality</li>
+            <li>Advanced search filters</li>
+            <li>Offline mode enhancement</li>
+            <li>Performance optimization</li>
+        </ul>
+
+        <h3>📋 Planned Features</h3>
+        <ul>
+            <li>Social features (comments, likes)</li>
+            <li>Cloud synchronization</li>
+            <li>Multi-language support</li>
+            <li>Recipe video integration</li>
+            <li>Meal planning features</li>
+            <li>Grocery list generation</li>
+            <li>Nutritional information</li>
+            <li>Voice search functionality</li>
+        </ul>
+
+        <h2>7.4 Key Selling Points for Presentation</h2>
+        <ol>
+            <li><strong>Rich Content:</strong> 60 professional recipes with high-quality images</li>
+            <li><strong>User-Friendly:</strong> Intuitive interface and smooth navigation</li>
+            <li><strong>Personalization:</strong> User accounts and favorite recipes</li>
+            <li><strong>Tunisian Focus:</strong> Dedicated Tunisian cuisine category</li>
+            <li><strong>Complete Solution:</strong> Full recipe management lifecycle</li>
+            <li><strong>Performance:</strong> Optimized for mobile devices</li>
+            <li><strong>Security:</strong> Robust authentication and data protection</li>
+            <li><strong>Scalability:</strong> Extensible architecture for future growth</li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h1 id="8-presentation-guide">8. Presentation Guide</h1>
+
+        <h2>8.1 Presentation Structure</h2>
+
+        <h3>Opening Introduction (2-3 minutes)</h3>
+        <ul>
+            <li><strong>Project Overview:</strong> Brief description of CookBook app</li>
+            <li><strong>Problem Statement:</strong> Need for recipe management solution</li>
+            <li><strong>Solution Approach:</strong> Mobile app with rich content</li>
+            <li><strong>Key Achievements:</strong> Completed features and functionality</li>
+        </ul>
+
+        <h3>Technical Presentation (5-7 minutes)</h3>
+        <ul>
+            <li><strong>Architecture Overview:</strong> MVC pattern and system design</li>
+            <li><strong>Technology Stack:</strong> Android, Java, SQLite</li>
+            <li><strong>Database Design:</strong> Schema and data management</li>
+            <li><strong>Key Components:</strong> Activities, adapters, models</li>
+        </ul>
+
+        <h3>Feature Demonstration (8-10 minutes)</h3>
+        <ul>
+            <li><strong>User Authentication:</strong> Login/registration system</li>
+            <li><strong>Recipe Management:</strong> CRUD operations</li>
+            <li><strong>Content Showcase:</strong> 60 recipes with images</li>
+            <li><strong>User Features:</strong> Ratings, favorites, search</li>
+        </ul>
+
+        <h3>Technical Deep Dive (5-7 minutes)</h3>
+        <ul>
+            <li><strong>Code Organization:</strong> Package structure and file utility</li>
+            <li><strong>Database Operations:</strong> CRUD implementation</li>
+            <li><strong>Image Management:</strong> Resource optimization</li>
+            <li><strong>Security Measures:</strong> Authentication and data protection</li>
+        </ul>
+
+        <h3>Q&A and Closing (3-5 minutes)</h3>
+        <ul>
+            <li><strong>Questions from audience</strong></li>
+            <li><strong>Future enhancements</strong></li>
+            <li><strong>Project lessons learned</strong></li>
+            <li><strong>Thank you and contact information</strong></li>
+        </ul>
+
+        <h2>8.2 Key Talking Points</h2>
+
+        <h3>Project Highlights</h3>
+        <ul>
+            <li><strong>Complete Recipe Management:</strong> Full lifecycle of recipe creation, viewing, editing, and deletion</li>
+            <li><strong>Rich Content Library:</strong> 60 professional recipes with high-quality images</li>
+            <li><strong>User-Centric Design:</strong> Personal accounts, favorites, and ratings</li>
+            <li><strong>Tunisian Cuisine Focus:</strong> Dedicated category for local recipes</li>
+            <li><strong>Technical Excellence:</strong> Clean architecture and optimized performance</li>
+        </ul>
+
+        <h3>Technical Strengths</h3>
+        <ul>
+            <li><strong>MVC Architecture:</strong> Clean separation of concerns</li>
+            <li><strong>SQLite Database:</strong> Efficient local data storage</li>
+            <li><strong>Session Management:</strong> Secure user authentication</li>
+            <li><strong>Image Optimization:</strong> Fast loading and memory efficiency</li>
+            <li><strong>Modular Design:</strong> Maintainable and scalable codebase</li>
+        </ul>
+
+        <h2>8.3 Sample Presentation Slides</h2>
+
+        <h3>Title Slide</h3>
+        <div class="highlight">
+            <h4>CookBook App</h4>
+            <p><strong>Complete Recipe Management Solution</strong></p>
+            <p>Features:</p>
+            <ul>
+                <li>• 60 Professional Recipes</li>
+                <li>• User Authentication</li>
+                <li>• Recipe Management</li>
+                <li>• Rich Image Content</li>
+                <li>• Tunisian Cuisine Focus</li>
+            </ul>
+            <p>Presented by: [Your Name]<br>
+            Date: [Presentation Date]</p>
+        </div>
+
+        <h3>Technical Architecture</h3>
+        <div class="highlight">
+            <h4>System Architecture:</h4>
+            <ul>
+                <li>• MVC Pattern Implementation</li>
+                <li>• SQLite Database Storage</li>
+                <li>• Android Native Development</li>
+                <li>• Session-Based Authentication</li>
+                <li>• Image Resource Management</li>
+            </ul>
+            <h4>Key Technologies:</h4>
+            <ul>
+                <li>• Java Programming Language</li>
+                <li>• Android SDK</li>
+                <li>• SQLite Database</li>
+                <li>• XML Layouts</li>
+                <li>• Material Design</li>
+            </ul>
+        </div>
+
+        <h2>8.4 Q&A Preparation</h2>
+
+        <h3>Common Questions and Answers</h3>
+        <div class="highlight">
+            <p><strong>Q: Why did you choose SQLite over Room?</strong><br>
+            A: SQLite provides direct control and was sufficient for our requirements. It offers excellent performance and reliability for local data storage.</p>
+
+            <p><strong>Q: How do you handle image memory management?</strong><br>
+            A: We use Android's resource system with proper image sizing and recycling. Images are stored as drawable resources and loaded efficiently.</p>
+
+            <p><strong>Q: What security measures are implemented?</strong><br>
+            A: We use password hashing, secure session management, input validation, and user-specific data access controls.</p>
+
+            <p><strong>Q: How scalable is the application?</strong><br>
+            A: The modular architecture and clean separation of concerns make it highly scalable for future enhancements.</p>
+
+            <p><strong>Q: Can the app work offline?</strong><br>
+            A: Yes, all data is stored locally in SQLite, making the app fully functional without internet connectivity.</p>
+        </div>
+
+        <h2>8.5 Presentation Tips</h2>
+
+        <h3>Delivery Tips</h3>
+        <ul class="checklist">
+            <li>Speak clearly and confidently</li>
+            <li>Maintain eye contact with audience</li>
+            <li>Use gestures to emphasize key points</li>
+            <li>Pace yourself - don't rush through slides</li>
+            <li>Be prepared for technical questions</li>
+        </ul>
+
+        <h3>Demonstration Tips</h3>
+        <ul class="checklist">
+            <li>Practice the app flow beforehand</li>
+            <li>Have a backup device or emulator</li>
+            <li>Ensure good lighting for camera visibility</li>
+            <li>Test all features before presentation</li>
+            <li>Prepare for potential technical issues</li>
+        </ul>
+
+        <h2>8.6 Closing Summary</h2>
+
+        <h3>Key Achievements</h3>
+        <ul class="checklist">
+            <li>Complete recipe management system</li>
+            <li>Rich content library with 60 recipes</li>
+            <li>User authentication and personalization</li>
+            <li>Professional image integration</li>
+            <li>Clean, maintainable architecture</li>
+            <li>Optimized performance and security</li>
+        </ul>
+
+        <h3>Project Impact</h3>
+        <ul>
+            <li><strong>Solves real-world recipe management needs</strong></li>
+            <li><strong>Showcases mobile development skills</strong></li>
+            <li><strong>Demonstrates database design expertise</strong></li>
+            <li><strong>Highlights UI/UX design capabilities</strong></li>
+            <li><strong>Provides foundation for future enhancements</strong></li>
+        </ul>
+
+        <h2>8.7 Presentation Metrics</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Total Presentation Time</h4>
+                <p><strong>25-30 minutes</strong></p>
+            </div>
+            <div class="stat-card">
+                <h4>Demonstration Time</h4>
+                <p><strong>10-12 minutes</strong></p>
+            </div>
+            <div class="stat-card">
+                <h4>Q&A Time</h4>
+                <p><strong>5-7 minutes</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h1>Project Metrics Summary</h1>
+
+        <h2>Code Statistics</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Lines of Code</h4>
+                <p><strong>~3,000 lines</strong></p>
+            </div>
+            <div class="stat-card">
+                <h4>Activities</h4>
+                <p><strong>7 main activities</strong></p>
+            </div>
+            <div class="stat-card">
+                <h4>Database Tables</h4>
+                <p><strong>2 tables</strong></p>
+            </div>
+            <div class="stat-card">
+                <h4>Recipe Images</h4>
+                <p><strong>60 images</strong></p>
+            </div>
+            <div class="stat-card">
+                <h4>Recipe Categories</h4>
+                <p><strong>6 categories</strong></p>
+            </div>
+        </div>
+
+        <h2>Performance Metrics</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Database Size</h4>
+                <p><strong>~2MB</strong></p>
+            </div>
+            <div class="stat-card">
+                <h4>Image Assets</h4>
+                <p><strong>~15MB</strong></p>
+            </div>
+            <div class="stat-card">
+                <h4>APK Size</h4>
+                <p><strong>~8MB</strong></p>
+            </div>
+            <div class="stat-card">
+                <h4>Memory Usage</h4>
+                <p><strong>50-80MB</strong></p>
+            </div>
+            <div class="stat-card">
+                <h4>Battery Usage</h4>
+                <p><strong>Low impact</strong></p>
+            </div>
+        </div>
+
+        <h2>Architecture Strengths</h2>
+        <ol>
+            <li><strong>Separation of Concerns:</strong> Clear MVC boundaries</li>
+            <li><strong>Modularity:</strong> Well-organized package structure</li>
+            <li><strong>Scalability:</strong> Extensible component design</li>
+            <li><strong>Performance:</strong> Optimized resource usage</li>
+            <li><strong>Security:</strong> Robust authentication system</li>
+            <li><strong>Maintainability:</strong> Clean code organization</li>
+            <li><strong>Testability:</strong> Isolated components</li>
+            <li><strong>User Experience:</strong> Responsive and intuitive interface</li>
+        </ol>
+
+        <h2>Future Architecture Enhancements</h2>
+        <ol>
+            <li><strong>MVVM Migration:</strong> Modern architecture pattern</li>
+            <li><strong>Dependency Injection:</strong> Dagger/Hilt integration</li>
+            <li><strong>Room Database:</strong> Modern database abstraction</li>
+            <li><strong>Retrofit/Networking:</strong> API integration</li>
+            <li><strong>Coroutines:</strong> Asynchronous programming</li>
+            <li><strong>Jetpack Components:</strong> Modern Android libraries</li>
+            <li><strong>Clean Architecture:</strong> Enhanced layering</li>
+            <li><strong>Microservices:</strong> Backend integration</li>
+        </ol>
+    </div>
+
+    <div class="section" style="text-align: center; border-top: 3px solid #007bff; padding-top: 20px;">
+        <h1>Project Completion</h1>
+        <div class="highlight">
+            <p><strong>Project Status:</strong> ✅ Complete</p>
+            <p><strong>Last Updated:</strong> May 2026</p>
+            <p><strong>Version:</strong> 1.0.0</p>
+            <p><em>This comprehensive documentation provides complete coverage of the CookBook Android application, including technical specifications, architecture, file structure, features, and presentation guidelines for project demonstrations.</em></p>
+        </div>
+    </div>
+
+</body>
+</html>

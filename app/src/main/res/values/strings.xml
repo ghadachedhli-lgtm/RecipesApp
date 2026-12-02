@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shared Flavors</string>
+
+    <!-- Profile -->
+    <string name="modify_profile">Modifier le profil</string>
+    <string name="recipes_count">Recettes</string>
+    <string name="favorites_count">Favoris</string>
+    <string name="my_activity">Mon activité</string>
+    <string name="my_recipes">Mes recettes</string>
+    <string name="my_favorites">Mes favoris</string>
+    <string name="add_recipe_action">Ajouter une recette</string>
+    <string name="settings">Paramètres</string>
+    <string name="change_password">Changer le mot de passe</string>
+    <string name="notifications">Notifications</string>
+    <string name="logout">Se déconnecter</string>
+    <string name="zero">0</string>
+</resources>

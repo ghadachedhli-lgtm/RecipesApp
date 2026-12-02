@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Active state (favorited) -->
+    <item android:color="@color/colorDanger" android:state_activated="true" />
+    <!-- Inactive state -->
+    <item android:color="@color/colorTextSecondary" />
+</selector>
