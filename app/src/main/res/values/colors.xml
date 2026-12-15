@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Neutral Minimal Palette -->
-    <color name="colorPrimary">#2C2C2C</color>
-    <color name="colorPrimaryDark">#1A1A1A</color>
-    <color name="colorAccent">#4A90E2</color>
-    <color name="colorBackground">#F5F5F5</color>
-    <color name="colorText">#2C2C2C</color>
-    <color name="colorTextSecondary">#757575</color>
-    <color name="colorDanger">#EF5350</color>
+    <!-- Le Petit Chef Logo Palette: Parisian Navy, Bistro Gingham Red, Saffron Gold, Crisp Cream -->
+    <color name="colorPrimary">#0B2B5C</color>
+    <color name="colorPrimaryDark">#071E42</color>
+    <color name="colorAccent">#F4AD2A</color>
+    <color name="colorDanger">#D6241D</color>
+    <color name="colorHerb">#2E7D4F</color>
+
+    <!-- Crisp Cream & Linen Surfaces -->
+    <color name="colorBackground">#FCF9F4</color>
     <color name="colorCardBg">#FFFFFF</color>
-    <color name="colorSurface">#FAFAFA</color>
+    <color name="colorSurface">#F4EFE7</color>
+    <color name="colorTintSoft">#FCECEB</color>
+    <color name="colorBorder">#E1DBD0</color>
+
+    <!-- Navy Typography Ink (WCAG AA/AAA compliant on cream & white) -->
+    <color name="colorText">#11223F</color>
+    <color name="colorTextSecondary">#53627A</color>
 </resources>

@@ -3,186 +3,184 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/colorBackground">
+    android:background="@color/colorBackground"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center"
         android:orientation="vertical"
-        android:padding="32dp"
-        android:gravity="center">
+        android:padding="28dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:layout_width="104dp"
+            android:layout_height="104dp"
+            android:layout_marginBottom="12dp"
+            android:contentDescription="@string/cd_app_logo"
+            android:scaleType="fitCenter"
+            android:src="@drawable/le_petit_chef_logo"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Circle" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:fontFamily="sans-serif-black"
-            android:text="Create an account"
+            android:fontFamily="serif"
+            android:text="@string/create_account"
             android:textColor="@color/colorText"
-            android:textSize="32sp" />
+            android:textSize="26sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Join the CookBook community"
-            android:textSize="14sp"
-            android:textColor="@color/colorTextSecondary"
-            android:layout_marginBottom="32dp" />
-
-        <!-- Username -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Username"
-            android:layout_marginBottom="16dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            app:boxCornerRadiusTopStart="28dp"
-            app:boxCornerRadiusTopEnd="28dp"
-            app:boxCornerRadiusBottomStart="28dp"
-            app:boxCornerRadiusBottomEnd="28dp"
-            app:boxStrokeColor="@color/colorAccent"
-            app:boxStrokeWidth="1.5dp"
-            app:boxStrokeWidthFocused="2dp"
-            app:hintTextColor="@color/colorAccent"
-            app:boxBackgroundColor="@android:color/transparent">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etUsername"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:inputType="text"
-                android:imeOptions="actionNext"
-                android:paddingHorizontal="20dp"
-                android:textColor="@color/colorText"
-                android:textSize="15sp"
-                android:background="@android:color/transparent" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Email -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Email"
-            android:layout_marginBottom="16dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            app:boxCornerRadiusTopStart="28dp"
-            app:boxCornerRadiusTopEnd="28dp"
-            app:boxCornerRadiusBottomStart="28dp"
-            app:boxCornerRadiusBottomEnd="28dp"
-            app:boxStrokeColor="@color/colorAccent"
-            app:boxStrokeWidth="1.5dp"
-            app:boxStrokeWidthFocused="2dp"
-            app:hintTextColor="@color/colorAccent"
-            app:boxBackgroundColor="@android:color/transparent">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etEmail"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:inputType="textEmailAddress"
-                android:imeOptions="actionNext"
-                android:paddingHorizontal="20dp"
-                android:textColor="@color/colorText"
-                android:textSize="15sp"
-                android:background="@android:color/transparent" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Password -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Password"
-            android:layout_marginBottom="16dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            app:boxCornerRadiusTopStart="28dp"
-            app:boxCornerRadiusTopEnd="28dp"
-            app:boxCornerRadiusBottomStart="28dp"
-            app:boxCornerRadiusBottomEnd="28dp"
-            app:boxStrokeColor="@color/colorAccent"
-            app:boxStrokeWidth="1.5dp"
-            app:boxStrokeWidthFocused="2dp"
-            app:hintTextColor="@color/colorAccent"
-            app:boxBackgroundColor="@android:color/transparent"
-            app:passwordToggleEnabled="true"
-            app:passwordToggleTint="@color/colorTextSecondary">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etPassword"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:inputType="textPassword"
-                android:imeOptions="actionNext"
-                android:paddingHorizontal="20dp"
-                android:textColor="@color/colorText"
-                android:textSize="15sp"
-                android:background="@android:color/transparent" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Confirm Password -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Confirm password"
+            android:layout_marginTop="4dp"
             android:layout_marginBottom="24dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            app:boxCornerRadiusTopStart="28dp"
-            app:boxCornerRadiusTopEnd="28dp"
-            app:boxCornerRadiusBottomStart="28dp"
-            app:boxCornerRadiusBottomEnd="28dp"
-            app:boxStrokeColor="@color/colorAccent"
-            app:boxStrokeWidth="1.5dp"
-            app:boxStrokeWidthFocused="2dp"
-            app:hintTextColor="@color/colorAccent"
-            app:boxBackgroundColor="@android:color/transparent"
-            app:passwordToggleEnabled="true"
-            app:passwordToggleTint="@color/colorTextSecondary">
+            android:gravity="center"
+            android:text="@string/join_community"
+            android:textColor="@color/colorTextSecondary"
+            android:textSize="14sp" />
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etConfirmPassword"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:inputType="textPassword"
-                android:imeOptions="actionDone"
-                android:paddingHorizontal="20dp"
-                android:textColor="@color/colorText"
-                android:textSize="15sp"
-                android:background="@android:color/transparent" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Register button -->
-        <Button
-            android:id="@+id/btnRegister"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="Create My Account"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:backgroundTint="@color/colorDanger"
-            android:layout_marginBottom="16dp"
-            app:cornerRadius="28dp" />
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_detail_content"
+            android:orientation="vertical"
+            android:padding="22dp">
 
-        <!-- Sign In link -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilUsername"
+                style="@style/BistroTextInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:hint="@string/username"
+                app:helperText="@string/helper_username"
+                app:helperTextEnabled="true"
+                app:placeholderText="e.g. chef_remy">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etUsername"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="username"
+                    android:imeOptions="actionNext"
+                    android:inputType="text"
+                    android:textColor="@color/colorText"
+                    android:textColorHint="@color/colorTextSecondary"
+                    android:textSize="15sp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilEmail"
+                style="@style/BistroTextInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:hint="@string/email"
+                app:placeholderText="chef@bistro.com">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="emailAddress"
+                    android:imeOptions="actionNext"
+                    android:inputType="textEmailAddress"
+                    android:textColor="@color/colorText"
+                    android:textColorHint="@color/colorTextSecondary"
+                    android:textSize="15sp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilPassword"
+                style="@style/BistroTextInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:hint="@string/password"
+                app:helperText="@string/helper_password"
+                app:helperTextEnabled="true"
+                app:passwordToggleEnabled="true"
+                app:passwordToggleTint="@color/colorTextSecondary"
+                app:placeholderText="Minimum 6 characters">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="newPassword"
+                    android:imeOptions="actionNext"
+                    android:inputType="textPassword"
+                    android:textColor="@color/colorText"
+                    android:textColorHint="@color/colorTextSecondary"
+                    android:textSize="15sp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilConfirmPassword"
+                style="@style/BistroTextInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="18dp"
+                android:hint="@string/confirm_password"
+                app:passwordToggleEnabled="true"
+                app:passwordToggleTint="@color/colorTextSecondary"
+                app:placeholderText="Re-enter your password">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etConfirmPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="newPassword"
+                    android:imeOptions="actionDone"
+                    android:inputType="textPassword"
+                    android:textColor="@color/colorText"
+                    android:textColorHint="@color/colorTextSecondary"
+                    android:textSize="15sp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Button
+                android:id="@+id/btnRegister"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:backgroundTint="@color/colorDanger"
+                android:text="@string/create_my_account"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:cornerRadius="27dp" />
+
+        </LinearLayout>
+
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Already have an account? "
-                android:textColor="@color/colorTextSecondary" />
+                android:text="@string/have_account"
+                android:textColor="@color/colorTextSecondary"
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/tvGoLogin"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Sign In"
-                android:textColor="@color/colorAccent"
+                android:layout_height="48dp"
+                android:gravity="center"
+                android:paddingHorizontal="6dp"
+                android:text="@string/sign_in"
+                android:textColor="@color/colorDanger"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
         </LinearLayout>

@@ -9,8 +9,8 @@
         android:id="@+id/ivSplashBg"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:contentDescription="@null"
         android:scaleType="centerCrop"
-        android:alpha="0.3"
         android:src="@drawable/plat" />
 
     <LinearLayout
@@ -21,17 +21,35 @@
         android:orientation="vertical"
         android:padding="32dp">
 
-        <ImageView
-            android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:src="@drawable/logo" />
+        <FrameLayout
+            android:layout_width="256dp"
+            android:layout_height="164dp"
+            android:elevation="10dp"
+            android:padding="18dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/cd_app_logo"
+                android:scaleType="fitCenter"
+                android:src="@drawable/lep" />
+
+        </FrameLayout>
+
+        <View
+            android:layout_width="48dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_accent_line" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Discover &amp; Share Amazing Recipes"
-            android:textColor="#CCCCCC"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:text="@string/bistro_tagline"
+            android:textColor="#F5EAD8"
             android:textSize="16sp" />
 
     </LinearLayout>
@@ -41,11 +59,14 @@
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:layout_alignParentBottom="true"
-        android:layout_margin="32dp"
+        android:layout_margin="28dp"
         android:backgroundTint="@color/colorDanger"
-        android:text="Get Started"
+        android:text="@string/get_started"
         android:textAllCaps="false"
-        android:textSize="18sp"
-        app:cornerRadius="28dp" />
+        android:textColor="@android:color/white"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        app:cornerRadius="28dp"
+        app:elevation="6dp" />
 
 </RelativeLayout>

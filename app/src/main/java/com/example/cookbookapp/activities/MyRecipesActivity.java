@@ -3,11 +3,13 @@ package com.example.cookbookapp.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -37,53 +39,22 @@ public class MyRecipesActivity extends AppCompatActivity {
         db = new DatabaseHelper(this);
         session = new SessionManager(this);
 
-        // ── Toolbar ──────────────────────────────────────────────
-        androidx.appcompat.widget.Toolbar toolbar = findViewById(R.id.toolbar);
+        Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle("My Recipes");
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
         toolbar.setNavigationOnClickListener(v -> finish());
 
-        // ── Views ────────────────────────────────────────────────
         recyclerView = findViewById(R.id.recyclerView);
         layoutEmpty = findViewById(R.id.layoutEmpty);
         bottomNav = findViewById(R.id.bottomNav);
+        Button btnCreateFirst = findViewById(R.id.btnCreateFirst);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        setupBottomNavigation();
+        btnCreateFirst.setOnClickListener(v ->
+                startActivity(new Intent(this, AddRecipeActivity.class)));
+
+        BistroNav.setup(this, bottomNav, R.id.nav_mine);
         loadMyRecipes();
-    }
-
-    private void setupBottomNavigation() {
-        // Highlighting the profile icon since My Recipes is part of the user's section
-        bottomNav.setSelectedItemId(R.id.nav_mine);
-
-        bottomNav.setOnItemSelectedListener(item -> {
-            int itemId = item.getItemId();
-            if (itemId == R.id.nav_all) {
-                startActivity(new Intent(this, MainActivity.class));
-                overridePendingTransition(0, 0);
-                finish();
-                return true;
-            } else if (itemId == R.id.nav_add_recipe) {
-                startActivity(new Intent(this, AddRecipeActivity.class));
-                return false;
-            } else if (itemId == R.id.nav_favorites) {
-                startActivity(new Intent(this, ActivityFavorites.class));
-                overridePendingTransition(0, 0);
-                finish();
-                return true;
-            } else if (itemId == R.id.nav_mine) {
-                startActivity(new Intent(this, ProfileActivity.class));
-                overridePendingTransition(0, 0);
-                finish();
-                return true;
-            }
-            return false;
-        });
     }
 
     private void loadMyRecipes() {
@@ -101,34 +72,29 @@ public class MyRecipesActivity extends AppCompatActivity {
         adapter = new MyRecipesAdapter(
                 myRecipes,
                 recipe -> {
-                    // Click -> Detail
                     Intent intent = new Intent(this, RecipeDetailActivity.class);
                     intent.putExtra("recipe_id", recipe.getId());
                     startActivity(intent);
                 },
                 recipe -> {
-                    // Edit
                     Intent intent = new Intent(this, EditRecipeActivity.class);
                     intent.putExtra("recipe_id", recipe.getId());
                     startActivity(intent);
                 },
-                (recipe, position) -> {
-                    // Delete -> Trash can logic
-                    new AlertDialog.Builder(this)
-                            .setTitle("Supprimer la recette")
-                            .setMessage("Voulez-vous vraiment supprimer \"" + recipe.getTitle() + "\" ?")
-                            .setPositiveButton("Supprimer", (dialog, which) -> {
-                                db.deleteRecipe(recipe.getId());
-                                adapter.removeAt(position);
-                                if (adapter.getItemCount() == 0) {
-                                    recyclerView.setVisibility(View.GONE);
-                                    layoutEmpty.setVisibility(View.VISIBLE);
-                                }
-                                Toast.makeText(this, "Recette supprimée", Toast.LENGTH_SHORT).show();
-                            })
-                            .setNegativeButton("Annuler", null)
-                            .show();
-                }
+                (recipe, position) -> new AlertDialog.Builder(this)
+                        .setTitle("Delete Recipe")
+                        .setMessage("Are you sure you want to remove \"" + recipe.getTitle() + "\"?")
+                        .setPositiveButton("Delete", (dialog, which) -> {
+                            db.deleteRecipe(recipe.getId());
+                            adapter.removeAt(position);
+                            if (adapter.getItemCount() == 0) {
+                                recyclerView.setVisibility(View.GONE);
+                                layoutEmpty.setVisibility(View.VISIBLE);
+                            }
+                            Toast.makeText(this, "Recipe removed", Toast.LENGTH_SHORT).show();
+                        })
+                        .setNegativeButton("Cancel", null)
+                        .show()
         );
 
         recyclerView.setAdapter(adapter);
@@ -137,6 +103,7 @@ public class MyRecipesActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        BistroNav.setup(this, bottomNav, R.id.nav_mine);
         loadMyRecipes();
     }
 }

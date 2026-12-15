@@ -1,6 +1,5 @@
 package com.example.cookbookapp.adapters;
 
-import android.net.Uri;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.RatingBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -66,8 +66,7 @@ public class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.ViewHolder
         Recipe r = list.get(position);
 
         h.tvTitle.setText(r.getTitle());
-        
-        // Category badge visibility
+
         if (TextUtils.isEmpty(r.getCategory())) {
             h.tvCategory.setVisibility(View.GONE);
         } else {
@@ -76,36 +75,21 @@ public class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.ViewHolder
         }
 
         h.tvPrepTime.setText(r.getPrepTime() + " min");
-        h.tvOwner.setText("par " + r.getOwnerUsername());
+        h.tvOwner.setText("by " + r.getOwnerUsername());
         h.ratingBar.setRating(r.getRating());
         h.ratingBar.setIsIndicator(true);
 
-        // Try to load recipe image
-        String imageUri = r.getImageUri();
-        if (imageUri != null && !imageUri.isEmpty()) {
-            try {
-                if (imageUri.startsWith("android.resource://")) {
-                    String imageName = imageUri.replace("android.resource://com.example.cookbookapp/drawable/", "");
-                    int imageId = h.itemView.getContext().getResources().getIdentifier(imageName, "drawable", h.itemView.getContext().getPackageName());
-                    h.imgRecipe.setImageResource(imageId != 0 ? imageId : R.drawable.cloche);
-                } else {
-                    h.imgRecipe.setImageURI(Uri.parse(imageUri));
-                }
-            } catch (Exception e) {
-                h.imgRecipe.setImageResource(R.drawable.cloche);
-            }
-        } else {
-            h.imgRecipe.setImageResource(R.drawable.cloche);
-        }
+        RecipeImageLoader.load(h.imgRecipe, r.getImageUri());
 
-        // Use activated state for the heart selector
         h.ivFavorite.setActivated(r.isFavorite() == 1);
-
         h.ivFavorite.setOnClickListener(v -> {
             int newVal = r.isFavorite() == 1 ? 0 : 1;
             r.setFavorite(newVal);
             db.updateFavorite(r.getId(), newVal);
             h.ivFavorite.setActivated(newVal == 1);
+            Toast.makeText(v.getContext(),
+                    newVal == 1 ? "Saved to Favorites" : "Removed from Favorites",
+                    Toast.LENGTH_SHORT).show();
         });
 
         h.itemView.setOnClickListener(v -> clickListener.onClick(r));

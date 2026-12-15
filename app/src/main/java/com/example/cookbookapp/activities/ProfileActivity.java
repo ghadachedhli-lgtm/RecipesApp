@@ -1,11 +1,12 @@
 package com.example.cookbookapp.activities;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.text.InputType;
+import android.util.Patterns;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -13,22 +14,27 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
 
 import com.example.cookbookapp.R;
 import com.example.cookbookapp.database.DatabaseHelper;
 import com.example.cookbookapp.database.SessionManager;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 public class ProfileActivity extends AppCompatActivity {
 
     private static final int REQUEST_ADD_RECIPE = 100;
 
-    // Views
     private TextView tvUsername, tvEmail, tvRecipeCount, tvFavCount;
     private Button btnLogout, btnEditProfile;
+    private LinearLayout cardStatRecipes, cardStatFavorites;
     private LinearLayout rowMyRecipes, rowFavorites, rowAddRecipe, rowChangePassword;
     private SwitchCompat switchNotifications;
+    private BottomNavigationView bottomNav;
 
-    // Helpers
     private SessionManager session;
     private DatabaseHelper db;
 
@@ -37,10 +43,9 @@ public class ProfileActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
 
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle("Mon Profil");
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        toolbar.setNavigationOnClickListener(v -> finish());
 
         session = new SessionManager(this);
         db      = new DatabaseHelper(this);
@@ -48,25 +53,28 @@ public class ProfileActivity extends AppCompatActivity {
         initViews();
         loadUserData();
         setupClickListeners();
+        BistroNav.setup(this, bottomNav, R.id.nav_mine);
     }
 
     private void initViews() {
-        tvUsername         = findViewById(R.id.tvUsername);
-        tvEmail            = findViewById(R.id.tvEmail);
-        tvRecipeCount      = findViewById(R.id.tvRecipeCount);
-        tvFavCount         = findViewById(R.id.tvFavCount);
-        btnLogout          = findViewById(R.id.btnLogout);
-        btnEditProfile     = findViewById(R.id.btnEditProfile);
-        rowMyRecipes       = findViewById(R.id.rowMyRecipes);
-        rowFavorites       = findViewById(R.id.rowFavorites);
-        rowAddRecipe       = findViewById(R.id.rowAddRecipe);
-        rowChangePassword  = findViewById(R.id.rowChangePassword);
+        tvUsername          = findViewById(R.id.tvUsername);
+        tvEmail             = findViewById(R.id.tvEmail);
+        tvRecipeCount       = findViewById(R.id.tvRecipeCount);
+        tvFavCount          = findViewById(R.id.tvFavCount);
+        btnLogout           = findViewById(R.id.btnLogout);
+        btnEditProfile      = findViewById(R.id.btnEditProfile);
+        cardStatRecipes     = findViewById(R.id.cardStatRecipes);
+        cardStatFavorites   = findViewById(R.id.cardStatFavorites);
+        rowMyRecipes        = findViewById(R.id.rowMyRecipes);
+        rowFavorites        = findViewById(R.id.rowFavorites);
+        rowAddRecipe        = findViewById(R.id.rowAddRecipe);
+        rowChangePassword   = findViewById(R.id.rowChangePassword);
         switchNotifications = findViewById(R.id.switchNotifications);
+        bottomNav           = findViewById(R.id.bottomNav);
     }
 
     private void loadUserData() {
-        String username = session.getUsername();
-        tvUsername.setText(username);
+        tvUsername.setText(session.getUsername());
         tvEmail.setText(session.getEmail());
         refreshStats();
         switchNotifications.setChecked(session.getNotificationsEnabled());
@@ -81,15 +89,15 @@ public class ProfileActivity extends AppCompatActivity {
     private void setupClickListeners() {
         btnEditProfile.setOnClickListener(v -> showEditProfileDialog());
 
-        // Now opens the dedicated MyRecipesActivity
-        rowMyRecipes.setOnClickListener(v -> {
-            startActivity(new Intent(this, MyRecipesActivity.class));
-        });
+        cardStatRecipes.setOnClickListener(v ->
+                startActivity(new Intent(this, MyRecipesActivity.class)));
+        rowMyRecipes.setOnClickListener(v ->
+                startActivity(new Intent(this, MyRecipesActivity.class)));
 
-        // Consistent with ActivityFavorites
-        rowFavorites.setOnClickListener(v -> {
-            startActivity(new Intent(this, ActivityFavorites.class));
-        });
+        cardStatFavorites.setOnClickListener(v ->
+                startActivity(new Intent(this, ActivityFavorites.class)));
+        rowFavorites.setOnClickListener(v ->
+                startActivity(new Intent(this, ActivityFavorites.class)));
 
         rowAddRecipe.setOnClickListener(v -> {
             Intent intent = new Intent(this, AddRecipeActivity.class);
@@ -100,22 +108,22 @@ public class ProfileActivity extends AppCompatActivity {
 
         switchNotifications.setOnCheckedChangeListener((btn, isChecked) -> {
             session.setNotificationsEnabled(isChecked);
-            String msg = isChecked ? "Notifications activées" : "Notifications désactivées";
+            String msg = isChecked ? "Kitchen reminders enabled" : "Kitchen reminders muted";
             Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
         });
 
         btnLogout.setOnClickListener(v ->
                 new AlertDialog.Builder(this)
-                        .setTitle("Déconnexion")
-                        .setMessage("Voulez-vous vraiment vous déconnecter ?")
-                        .setPositiveButton("Oui", (d, w) -> {
+                        .setTitle("Sign Out")
+                        .setMessage("Step out of the kitchen for now?")
+                        .setPositiveButton("Sign Out", (d, w) -> {
                             session.logout();
                             Intent intent = new Intent(this, LoginActivity.class);
                             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                                     | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                             startActivity(intent);
                         })
-                        .setNegativeButton("Non", null)
+                        .setNegativeButton("Stay", null)
                         .show()
         );
     }
@@ -124,105 +132,139 @@ public class ProfileActivity extends AppCompatActivity {
         int dp16 = (int) (16 * getResources().getDisplayMetrics().density);
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(dp16 * 2, dp16, dp16 * 2, dp16);
+        layout.setPadding(dp16 + 8, dp16, dp16 + 8, 4);
 
-        EditText etUsername = new EditText(this);
-        etUsername.setHint("Nom d'utilisateur");
-        etUsername.setText(session.getUsername());
-        etUsername.setInputType(InputType.TYPE_CLASS_TEXT);
-        layout.addView(etUsername);
+        TextInputLayout tilUsername = createDialogField("Username", InputType.TYPE_CLASS_TEXT, session.getUsername());
+        TextInputEditText etUsername = (TextInputEditText) tilUsername.getEditText();
+        layout.addView(tilUsername);
 
-        EditText etEmail = new EditText(this);
-        etEmail.setHint("Email");
-        etEmail.setText(session.getEmail());
-        etEmail.setInputType(InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.topMargin = dp16;
-        etEmail.setLayoutParams(params);
-        layout.addView(etEmail);
+        TextInputLayout tilEmail = createDialogField("Email", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, session.getEmail());
+        TextInputEditText etEmail = (TextInputEditText) tilEmail.getEditText();
+        layout.addView(tilEmail);
 
-        new AlertDialog.Builder(this)
-                .setTitle("Modifier le profil")
+        FormHelper.clearErrorOnType(tilUsername, etUsername);
+        FormHelper.clearErrorOnType(tilEmail, etEmail);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("Edit Chef Profile")
                 .setView(layout)
-                .setPositiveButton("Enregistrer", (dialog, which) -> {
-                    String newUsername = etUsername.getText().toString().trim();
-                    String newEmail    = etEmail.getText().toString().trim();
+                .setPositiveButton("Save", null)
+                .setNegativeButton("Cancel", null)
+                .create();
 
-                    if (newUsername.isEmpty() || newEmail.isEmpty()) {
-                        Toast.makeText(this, "Veuillez remplir tous les champs", Toast.LENGTH_SHORT).show();
-                        return;
-                    }
+        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String newUsername = etUsername != null && etUsername.getText() != null
+                    ? etUsername.getText().toString().trim() : "";
+            String newEmail = etEmail != null && etEmail.getText() != null
+                    ? etEmail.getText().toString().trim() : "";
 
-                    String oldUsername = session.getUsername();
-                    boolean success = db.updateUser(oldUsername, newUsername, newEmail);
+            if (newUsername.length() < 3) {
+                tilUsername.setError("Username must be at least 3 characters");
+                etUsername.requestFocus();
+                return;
+            }
+            if (newEmail.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(newEmail).matches()) {
+                tilEmail.setError("Enter a valid email address");
+                etEmail.requestFocus();
+                return;
+            }
 
-                    if (success) {
-                        session.createSession(newUsername, newEmail);
-                        tvUsername.setText(newUsername);
-                        tvEmail.setText(newEmail);
-                        Toast.makeText(this, "Profil mis à jour ✓", Toast.LENGTH_SHORT).show();
-                    } else {
-                        Toast.makeText(this, "Nom d'utilisateur ou email déjà utilisé", Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton("Annuler", null)
-                .show();
+            String oldUsername = session.getUsername();
+            if (db.updateUser(oldUsername, newUsername, newEmail)) {
+                session.createSession(newUsername, newEmail);
+                tvUsername.setText(newUsername);
+                tvEmail.setText(newEmail);
+                Toast.makeText(this, "Profile updated!", Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+            } else {
+                tilUsername.setError("Username or email is already used by another chef");
+                etUsername.requestFocus();
+            }
+        }));
+        dialog.show();
     }
 
     private void showChangePasswordDialog() {
         int dp16 = (int) (16 * getResources().getDisplayMetrics().density);
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(dp16 * 2, dp16, dp16 * 2, dp16);
+        layout.setPadding(dp16 + 8, dp16, dp16 + 8, 4);
 
-        EditText etCurrent = new EditText(this);
-        etCurrent.setHint("Mot de passe actuel");
-        etCurrent.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        layout.addView(etCurrent);
+        int pwdType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD;
+        TextInputLayout tilCurrent = createDialogField("Current password", pwdType, "");
+        TextInputLayout tilNew = createDialogField("New password (min 6 chars)", pwdType, "");
+        TextInputLayout tilConfirm = createDialogField("Confirm new password", pwdType, "");
 
+        TextInputEditText etCurrent = (TextInputEditText) tilCurrent.getEditText();
+        TextInputEditText etNew = (TextInputEditText) tilNew.getEditText();
+        TextInputEditText etConfirm = (TextInputEditText) tilConfirm.getEditText();
+
+        layout.addView(tilCurrent);
+        layout.addView(tilNew);
+        layout.addView(tilConfirm);
+
+        FormHelper.clearErrorOnType(tilCurrent, etCurrent);
+        FormHelper.clearErrorOnType(tilNew, etNew);
+        FormHelper.clearErrorOnType(tilConfirm, etConfirm);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("Change Password")
+                .setView(layout)
+                .setPositiveButton("Update", null)
+                .setNegativeButton("Cancel", null)
+                .create();
+
+        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String currentPwd = etCurrent != null && etCurrent.getText() != null ? etCurrent.getText().toString() : "";
+            String newPwd     = etNew != null && etNew.getText() != null ? etNew.getText().toString() : "";
+            String confirmPwd = etConfirm != null && etConfirm.getText() != null ? etConfirm.getText().toString() : "";
+
+            if (currentPwd.isEmpty()) {
+                tilCurrent.setError("Enter your current password");
+                etCurrent.requestFocus();
+                return;
+            }
+            if (newPwd.length() < 6) {
+                tilNew.setError("New password must be at least 6 characters");
+                etNew.requestFocus();
+                return;
+            }
+            if (!newPwd.equals(confirmPwd)) {
+                tilConfirm.setError("Passwords do not match");
+                etConfirm.requestFocus();
+                return;
+            }
+
+            if (db.changePassword(session.getUsername(), currentPwd, newPwd)) {
+                Toast.makeText(this, "Password updated!", Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+            } else {
+                tilCurrent.setError("Current password is incorrect");
+                etCurrent.requestFocus();
+            }
+        }));
+        dialog.show();
+    }
+
+    private TextInputLayout createDialogField(String hint, int inputType, String initialText) {
+        TextInputLayout til = new TextInputLayout(this, null,
+                com.google.android.material.R.style.Widget_MaterialComponents_TextInputLayout_OutlinedBox);
+        til.setHint(hint);
+        til.setErrorEnabled(true);
+        til.setDefaultHintTextColor(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.colorTextSecondary)));
+        til.setHintTextColor(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.colorDanger)));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.topMargin = dp16;
+        params.bottomMargin = (int) (8 * getResources().getDisplayMetrics().density);
+        til.setLayoutParams(params);
 
-        EditText etNew = new EditText(this);
-        etNew.setHint("Nouveau mot de passe");
-        etNew.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        etNew.setLayoutParams(params);
-        layout.addView(etNew);
-
-        EditText etConfirm = new EditText(this);
-        etConfirm.setHint("Confirmer le mot de passe");
-        etConfirm.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        etConfirm.setLayoutParams(params);
-        layout.addView(etConfirm);
-
-        new AlertDialog.Builder(this)
-                .setTitle("Changer le mot de passe")
-                .setView(layout)
-                .setPositiveButton("Enregistrer", (dialog, which) -> {
-                    String currentPwd = etCurrent.getText().toString();
-                    String newPwd     = etNew.getText().toString();
-                    String confirmPwd = etConfirm.getText().toString();
-
-                    if (currentPwd.isEmpty() || newPwd.isEmpty() || confirmPwd.isEmpty()) {
-                        Toast.makeText(this, "Veuillez remplir tous les champs", Toast.LENGTH_SHORT).show();
-                    } else if (!newPwd.equals(confirmPwd)) {
-                        Toast.makeText(this, "Les mots de passe ne correspondent pas", Toast.LENGTH_SHORT).show();
-                    } else if (newPwd.length() < 6) {
-                        Toast.makeText(this, "Le mot de passe doit contenir au moins 6 caractères", Toast.LENGTH_SHORT).show();
-                    } else {
-                        String username = session.getUsername();
-                        boolean success = db.changePassword(username, currentPwd, newPwd);
-                        if (success) {
-                            Toast.makeText(this, "Mot de passe modifié ✓", Toast.LENGTH_SHORT).show();
-                        } else {
-                            Toast.makeText(this, "Mot de passe actuel incorrect", Toast.LENGTH_SHORT).show();
-                        }
-                    }
-                })
-                .setNegativeButton("Annuler", null)
-                .show();
+        TextInputEditText et = new TextInputEditText(til.getContext());
+        et.setInputType(inputType);
+        et.setText(initialText);
+        et.setTextColor(ContextCompat.getColor(this, R.color.colorText));
+        et.setHintTextColor(ContextCompat.getColor(this, R.color.colorTextSecondary));
+        til.addView(et);
+        return til;
     }
 
     @Override
@@ -236,12 +278,7 @@ public class ProfileActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        BistroNav.setup(this, bottomNav, R.id.nav_mine);
         refreshStats();
-    }
-
-    @Override
-    public boolean onSupportNavigateUp() {
-        finish();
-        return true;
     }
 }

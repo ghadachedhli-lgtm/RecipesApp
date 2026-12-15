@@ -10,68 +10,70 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
-        android:paddingBottom="100dp">
+        android:paddingBottom="104dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Hero Section -->
+            <!-- Hero Dish Photo -->
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="340dp">
+                android:layout_height="320dp">
 
                 <ImageView
                     android:id="@+id/ivRecipeImage"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:contentDescription="@string/cd_recipe_photo"
                     android:scaleType="centerCrop"
                     android:src="@drawable/cloche" />
 
-                <!-- Scrim for top buttons visibility -->
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="100dp"
+                    android:layout_height="110dp"
                     android:layout_alignParentTop="true"
                     android:background="@drawable/scrim_bottom_gradient"
                     android:rotation="180" />
 
-                <!-- Navigation buttons -->
                 <ImageButton
                     android:id="@+id/btnBack"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_margin="16dp"
                     android:background="@drawable/bg_circle_white"
+                    android:contentDescription="@string/cd_back"
                     android:elevation="6dp"
-                    android:src="@android:drawable/ic_menu_revert"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_back"
                     app:tint="@color/colorText" />
 
                 <ImageButton
                     android:id="@+id/btnFavoriteHero"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_alignParentEnd="true"
                     android:layout_margin="16dp"
                     android:background="@drawable/bg_circle_white"
+                    android:contentDescription="@string/cd_favorite"
                     android:elevation="6dp"
+                    android:padding="12dp"
                     android:src="@drawable/sl_favorite_heart"
                     app:tint="@color/favorite_heart_tint" />
 
             </RelativeLayout>
 
-            <!-- Main Content Card -->
+            <!-- Cozy Ivory Detail Sheet -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="-36dp"
+                android:layout_marginTop="-32dp"
                 android:background="@drawable/bg_card_rounded_top"
                 android:elevation="8dp"
                 android:orientation="vertical"
                 android:padding="24dp">
 
-                <!-- Title -->
                 <TextView
                     android:id="@+id/tvTitle"
                     android:layout_width="match_parent"
@@ -79,179 +81,245 @@
                     android:fontFamily="serif"
                     android:lineSpacingExtra="4dp"
                     android:textColor="@color/colorText"
-                    android:textSize="28sp"
+                    android:textSize="26sp"
                     android:textStyle="bold" />
 
-                <!-- Category badge -->
                 <TextView
                     android:id="@+id/tvCategory"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="10dp"
                     android:background="@drawable/bg_accent_bar"
-                    android:paddingHorizontal="16dp"
-                    android:paddingVertical="6dp"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="5dp"
                     android:textColor="@android:color/white"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
-                <!-- Polished Stat Strip -->
+                <!-- 2-Column Balanced Stat Strip -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
                     android:baselineAligned="false"
                     android:gravity="center"
-                    android:layout_marginTop="24dp"
                     android:orientation="horizontal"
-                    android:weightSum="3">
+                    android:weightSum="2">
 
-                    <!-- Time stat -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
                         android:background="@drawable/bg_stat_card"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:paddingVertical="16dp">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="⏱"
-                            android:textSize="20sp" />
+                        android:paddingVertical="14dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_timer"
+                            app:tint="@color/colorDanger" />
+
                         <TextView
                             android:id="@+id/tvCookingTime"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
+                            android:layout_marginTop="6dp"
                             android:textColor="@color/colorText"
-                            android:textSize="13sp"
+                            android:textSize="15sp"
                             android:textStyle="bold" />
-                        <!-- tvPrepTime kept for binding compatibility -->
-                        <TextView android:id="@+id/tvPrepTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone"/>
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Temps"
+                            android:text="@string/time_label"
                             android:textColor="@color/colorTextSecondary"
-                            android:textSize="11sp" />
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_stat_card"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="14dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_book"
+                            app:tint="@color/colorAccent" />
+
+                        <TextView
+                            android:id="@+id/tvCategoryStat"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textColor="@color/colorText"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/cuisine_label"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="12sp" />
+
                     </LinearLayout>
 
                 </LinearLayout>
 
-                <!-- Author section -->
+                <!-- Chef Author & Interactive Rating Card -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="16dp"
                     android:background="@drawable/bg_stat_card"
                     android:gravity="center_vertical"
-                    android:padding="12dp">
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+
                     <com.google.android.material.imageview.ShapeableImageView
                         android:id="@+id/ivOwnerAvatar"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="@drawable/bg_avatar"
-                        android:src="@drawable/chef_hat"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:contentDescription="@null"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/le_petit_chef_logo"
                         app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Circle" />
+
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
+                        android:layout_marginStart="14dp"
                         android:layout_weight="1"
                         android:orientation="vertical">
+
                         <TextView
                             android:id="@+id/tvOwner"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/colorText"
-                            android:textSize="16sp"
+                            android:textSize="15sp"
                             android:textStyle="bold" />
+
                         <RatingBar
                             android:id="@+id/ratingBar"
-                            style="@style/Widget.AppCompat.RatingBar.Small"
+                            style="@style/Widget.AppCompat.RatingBar.Indicator"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
+                            android:isIndicator="false"
                             android:numStars="5"
-                            android:progressTint="#E0321E"
+                            android:progressTint="@color/colorAccent"
+                            android:secondaryProgressTint="@color/colorBorder"
                             android:stepSize="0.5" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/tap_to_rate"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="12sp" />
+
                     </LinearLayout>
+
                 </LinearLayout>
 
-                <!-- Information blocks -->
+                <!-- Description -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="32dp"
+                    android:layout_marginTop="26dp"
                     android:fontFamily="serif"
-                    android:text="Description"
+                    android:text="@string/description_label"
                     android:textColor="@color/colorText"
-                    android:textSize="20sp"
+                    android:textSize="19sp"
                     android:textStyle="bold" />
+
                 <View
                     android:layout_width="40dp"
-                    android:layout_height="4dp"
-                    android:layout_marginTop="8dp"
+                    android:layout_height="3dp"
+                    android:layout_marginTop="6dp"
                     android:background="@drawable/bg_accent_line" />
+
                 <TextView
                     android:id="@+id/tvDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="12dp"
                     android:lineSpacingExtra="6dp"
                     android:textColor="@color/colorTextSecondary"
                     android:textSize="15sp" />
 
+                <!-- Ingredients -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="32dp"
+                    android:layout_marginTop="26dp"
                     android:fontFamily="serif"
-                    android:text="Ingrédients"
+                    android:text="@string/ingredients_section"
                     android:textColor="@color/colorText"
-                    android:textSize="20sp"
+                    android:textSize="19sp"
                     android:textStyle="bold" />
+
                 <View
                     android:layout_width="40dp"
-                    android:layout_height="4dp"
-                    android:layout_marginTop="8dp"
+                    android:layout_height="3dp"
+                    android:layout_marginTop="6dp"
                     android:background="@drawable/bg_accent_line" />
+
                 <TextView
                     android:id="@+id/tvIngredients"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="12dp"
                     android:lineSpacingExtra="8dp"
-                    android:textColor="@color/colorTextSecondary"
+                    android:textColor="@color/colorText"
                     android:textSize="15sp" />
 
+                <!-- Preparation Steps -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="32dp"
+                    android:layout_marginTop="26dp"
                     android:fontFamily="serif"
-                    android:text="Préparation"
+                    android:text="@string/steps_section"
                     android:textColor="@color/colorText"
-                    android:textSize="20sp"
+                    android:textSize="19sp"
                     android:textStyle="bold" />
+
                 <View
                     android:layout_width="40dp"
-                    android:layout_height="4dp"
-                    android:layout_marginTop="8dp"
+                    android:layout_height="3dp"
+                    android:layout_marginTop="6dp"
                     android:background="@drawable/bg_accent_line" />
+
                 <TextView
                     android:id="@+id/tvSteps"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="12dp"
                     android:lineSpacingExtra="8dp"
-                    android:textColor="@color/colorTextSecondary"
+                    android:textColor="@color/colorText"
                     android:textSize="15sp" />
 
             </LinearLayout>
+
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
 
     <!-- Sticky Bottom Action Bar -->
@@ -260,32 +328,35 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:background="@color/colorCardBg"
-        android:elevation="16dp"
+        android:elevation="12dp"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="24dp"
-        android:paddingVertical="16dp">
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="14dp">
 
         <ImageButton
             android:id="@+id/btnFavorite"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
             android:background="@drawable/bg_button_secondary"
+            android:contentDescription="@string/cd_favorite"
+            android:padding="13dp"
             android:src="@drawable/sl_favorite_heart"
             app:tint="@color/favorite_heart_tint" />
 
         <Button
             android:id="@+id/btnEdit"
             android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:layout_marginStart="16dp"
+            android:layout_height="54dp"
+            android:layout_marginStart="14dp"
             android:layout_weight="1"
             android:backgroundTint="@color/colorDanger"
-            android:text="Modifier la recette"
+            android:text="@string/edit_recipe_btn"
             android:textAllCaps="false"
             android:textColor="@android:color/white"
             android:textSize="16sp"
             android:textStyle="bold"
-            app:cornerRadius="16dp" />
+            app:cornerRadius="27dp" />
 
     </LinearLayout>
 

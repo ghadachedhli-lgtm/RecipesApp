@@ -4,94 +4,103 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="20dp"
-    android:layout_marginVertical="12dp"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="2dp"
-    app:cardBackgroundColor="@color/colorCardBg">
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="8dp"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/colorCardBg"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="2dp">
 
-    <RelativeLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="10dp">
 
-        <!-- Left: image with time badge -->
-        <FrameLayout
-            android:id="@+id/imageContainer"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentTop="true">
+        <!-- Left: framed dish photo with prep time badge -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="112dp"
+            android:layout_height="118dp"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="0dp">
 
-            <ImageView
-                android:id="@+id/imgRecipe"
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                android:src="@drawable/cloche" />
+                android:layout_height="match_parent">
 
-            <TextView
-                android:id="@+id/tvPrepTime"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom|start"
-                android:layout_margin="8dp"
-                android:background="@drawable/bg_duration_badge"
-                android:paddingHorizontal="6dp"
-                android:paddingVertical="2dp"
-                android:text="20 min"
-                android:textColor="@android:color/white"
-                android:textSize="10sp"
-                android:textStyle="bold" />
+                <ImageView
+                    android:id="@+id/imgRecipe"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/cd_recipe_photo"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/cloche" />
 
-        </FrameLayout>
+                <TextView
+                    android:id="@+id/tvPrepTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|start"
+                    android:layout_margin="6dp"
+                    android:background="@drawable/bg_duration_badge"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:textColor="@android:color/white"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
-        <!-- Right: all text content -->
+            </FrameLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Right: recipe details & 48dp touch-target actions -->
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_toEndOf="@id/imageContainer"
+            android:layout_weight="1"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:paddingStart="14dp"
+            android:paddingEnd="4dp">
 
-            <!-- Title -->
             <TextView
                 android:id="@+id/tvTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
-                android:maxLines="1"
+                android:fontFamily="serif"
+                android:maxLines="2"
                 android:textColor="@color/colorText"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <!-- Category badge -->
             <TextView
                 android:id="@+id/tvCategory"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="6dp"
                 android:background="@drawable/bg_accent_bar"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="2dp"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="3dp"
                 android:textColor="@android:color/white"
-                android:textSize="10sp" />
+                android:textSize="11sp"
+                android:textStyle="bold" />
 
-            <!-- Rating -->
             <RatingBar
                 android:id="@+id/ratingBar"
                 style="@style/Widget.AppCompat.RatingBar.Small"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="8dp"
                 android:numStars="5"
-                android:progressTint="#E0321E"
+                android:progressTint="@color/colorAccent"
+                android:secondaryProgressTint="@color/colorBorder"
                 android:stepSize="0.5" />
 
-            <!-- Owner + action icons -->
+            <!-- Owner + 48dp accessible action icons -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="2dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -100,36 +109,40 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:textColor="@color/colorTextSecondary"
-                    android:textSize="11sp" />
+                    android:textSize="12sp" />
 
                 <ImageView
                     android:id="@+id/ivEdit"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:padding="4dp"
-                    android:src="@android:drawable/ic_menu_edit"
-                    app:tint="@color/colorAccent"
-                    android:visibility="gone" />
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_edit"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_edit"
+                    android:visibility="gone"
+                    app:tint="@color/colorAccent" />
 
-                <!-- Trash can icon for deleting -->
                 <ImageView
                     android:id="@+id/ivDelete"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_marginStart="8dp"
-                    android:padding="4dp"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_delete"
+                    android:padding="11dp"
                     android:src="@drawable/ic_trash"
-                    app:tint="@color/colorDanger"
-                    android:visibility="gone" />
+                    android:visibility="gone"
+                    app:tint="@color/colorDanger" />
 
-                <!-- Use heart selector and tint to match bottom nav style -->
                 <ImageView
                     android:id="@+id/ivFavorite"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_marginStart="8dp"
-                    android:padding="2dp"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_favorite"
+                    android:padding="10dp"
                     android:src="@drawable/sl_favorite_heart"
                     app:tint="@color/favorite_heart_tint" />
 
@@ -137,6 +150,6 @@
 
         </LinearLayout>
 
-    </RelativeLayout>
+    </LinearLayout>
 
 </androidx.cardview.widget.CardView>

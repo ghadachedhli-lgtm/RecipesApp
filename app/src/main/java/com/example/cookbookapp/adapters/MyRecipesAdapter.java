@@ -1,6 +1,5 @@
 package com.example.cookbookapp.adapters;
 
-import android.net.Uri;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -51,7 +50,7 @@ public class MyRecipesAdapter extends RecyclerView.Adapter<MyRecipesAdapter.View
         Recipe recipe = recipeList.get(position);
 
         h.tvTitle.setText(recipe.getTitle());
-        h.tvOwner.setText("par " + recipe.getOwnerUsername());
+        h.tvOwner.setText("by " + recipe.getOwnerUsername());
         h.tvPrepTime.setText(recipe.getPrepTime() + " min");
 
         if (TextUtils.isEmpty(recipe.getCategory())) {
@@ -64,28 +63,11 @@ public class MyRecipesAdapter extends RecyclerView.Adapter<MyRecipesAdapter.View
         h.ratingBar.setRating(recipe.getRating());
         h.ratingBar.setIsIndicator(true);
 
-        // Image loading
-        String imageUri = recipe.getImageUri();
-        if (imageUri != null && !imageUri.isEmpty()) {
-            try {
-                if (imageUri.startsWith("android.resource://")) {
-                    String imageName = imageUri.replace("android.resource://com.example.cookbookapp/drawable/", "");
-                    int imageId = h.itemView.getContext().getResources().getIdentifier(imageName, "drawable", h.itemView.getContext().getPackageName());
-                    h.ivImage.setImageResource(imageId != 0 ? imageId : R.drawable.cloche);
-                } else {
-                    h.ivImage.setImageURI(Uri.parse(imageUri));
-                }
-            } catch (Exception e) {
-                h.ivImage.setImageResource(R.drawable.cloche);
-            }
-        } else {
-            h.ivImage.setImageResource(R.drawable.cloche);
-        }
+        RecipeImageLoader.load(h.ivImage, recipe.getImageUri());
 
-        // --- My Recipes Specific Icons ---
         h.ivEdit.setVisibility(View.VISIBLE);
         h.ivDelete.setVisibility(View.VISIBLE);
-        h.ivFavorite.setVisibility(View.GONE); // Usually not needed in "My Recipes" screen as main action
+        h.ivFavorite.setVisibility(View.GONE);
 
         h.itemView.setOnClickListener(v -> clickListener.onRecipeClick(recipe));
         h.ivEdit.setOnClickListener(v -> editListener.onEditClick(recipe));

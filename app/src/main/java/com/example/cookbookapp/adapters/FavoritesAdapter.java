@@ -1,6 +1,5 @@
 package com.example.cookbookapp.adapters;
 
-import android.net.Uri;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -54,12 +53,10 @@ public class FavoritesAdapter extends RecyclerView.Adapter<FavoritesAdapter.View
     public void onBindViewHolder(@NonNull ViewHolder h, int position) {
         Recipe recipe = recipeList.get(position);
 
-        // Core text info
         h.tvTitle.setText(recipe.getTitle());
-        h.tvOwner.setText("par " + recipe.getOwnerUsername()); 
+        h.tvOwner.setText("by " + recipe.getOwnerUsername());
         h.tvPrepTime.setText(recipe.getPrepTime() + " min");
 
-        // Category badge
         if (TextUtils.isEmpty(recipe.getCategory())) {
             h.tvCategory.setVisibility(View.GONE);
         } else {
@@ -67,27 +64,10 @@ public class FavoritesAdapter extends RecyclerView.Adapter<FavoritesAdapter.View
             h.tvCategory.setVisibility(View.VISIBLE);
         }
 
-        // Rating
         h.ratingBar.setRating(recipe.getRating());
         h.ratingBar.setIsIndicator(true);
 
-        // Image loading
-        String imageUri = recipe.getImageUri();
-        if (imageUri != null && !imageUri.isEmpty()) {
-            try {
-                if (imageUri.startsWith("android.resource://")) {
-                    String imageName = imageUri.replace("android.resource://com.example.cookbookapp/drawable/", "");
-                    int imageId = h.itemView.getContext().getResources().getIdentifier(imageName, "drawable", h.itemView.getContext().getPackageName());
-                    h.ivImage.setImageResource(imageId != 0 ? imageId : R.drawable.cloche);
-                } else {
-                    h.ivImage.setImageURI(Uri.parse(imageUri));
-                }
-            } catch (Exception e) {
-                h.ivImage.setImageResource(R.drawable.cloche);
-            }
-        } else {
-            h.ivImage.setImageResource(R.drawable.cloche);
-        }
+        RecipeImageLoader.load(h.ivImage, recipe.getImageUri());
 
         h.itemView.setOnClickListener(v -> clickListener.onRecipeClick(recipe));
 

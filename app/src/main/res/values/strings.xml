@@ -1,18 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Shared Flavors</string>
+    <string name="app_name">Le Petit Chef</string>
+    <string name="bistro_tagline">Anyone can cook — discover &amp; share cozy kitchen favorites</string>
+    <string name="bistro_subtitle">Warm bistro recipes crafted with care</string>
+    <string name="get_started">Enter the Kitchen</string>
+
+    <!-- Auth -->
+    <string name="login_subtitle">Sign in to open your Parisian recipe book</string>
+    <string name="username_or_email">Username or email</string>
+    <string name="username">Username</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="sign_in">Sign In</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="no_account">Don\'t have an account? </string>
+    <string name="have_account">Already have an account? </string>
+    <string name="create_account">Create an Account</string>
+    <string name="join_community">Join Le Petit Chef bistro community</string>
+    <string name="create_my_account">Start Cooking</string>
+    <string name="helper_username">At least 3 characters (used on your recipes)</string>
+    <string name="helper_password">At least 6 characters</string>
+
+    <!-- Home -->
+    <string name="home_title">Le Petit Chef</string>
+    <string name="home_subtitle">What is simmering in the kitchen today?</string>
+    <string name="search_hint">Search dish, ingredient, or cuisine…</string>
+    <string name="categories_title">Bistro Specialties</string>
+    <string name="recipes_section_title">Today\'s Menu</string>
+    <string name="empty_search_title">No matching dishes</string>
+    <string name="empty_search_subtitle">Try another ingredient, clear your search, or switch category</string>
+    <string name="reset_filters">Show All Recipes</string>
+    <string name="sort_label">Sort</string>
+
+    <!-- Add / Edit Recipe -->
+    <string name="add_recipe_title">New Recipe</string>
+    <string name="edit_recipe_title">Edit Recipe</string>
+    <string name="choose_image">Choose a Dish Photo</string>
+    <string name="change_image">Change Photo</string>
+    <string name="photo_hint">Optional — we will use a bistro cloche if left blank</string>
+    <string name="info_base">Dish Details</string>
+    <string name="recipe_title_hint">Dish name *</string>
+    <string name="recipe_title_helper">Give your recipe a clear, appetizing name</string>
+    <string name="category_label">CUISINE CATEGORY</string>
+    <string name="prep_time_hint">Preparation time (minutes)</string>
+    <string name="prep_time_helper">Estimated minutes from prep to table (e.g. 25)</string>
+    <string name="ingredients_label">Ingredients</string>
+    <string name="ingredients_hint">List ingredients separated by commas or lines *</string>
+    <string name="steps_label">Preparation Steps</string>
+    <string name="steps_hint">Step-by-step cooking instructions *</string>
+    <string name="save_recipe">Save to Cookbook</string>
+    <string name="update_recipe">Save Changes</string>
+
+    <!-- Recipe Detail -->
+    <string name="time_label">Prep Time</string>
+    <string name="cuisine_label">Category</string>
+    <string name="tap_to_rate">Tap stars to rate this dish</string>
+    <string name="description_label">About This Dish</string>
+    <string name="ingredients_section">Ingredients</string>
+    <string name="steps_section">Preparation</string>
+    <string name="edit_recipe_btn">Edit This Recipe</string>
+
+    <!-- Favorites & My Recipes -->
+    <string name="favorites_title">My Favorites</string>
+    <string name="empty_favorites_title">No favorite dishes yet</string>
+    <string name="empty_favorites_subtitle">Tap the heart on any dish to keep it close for dinner tonight</string>
+    <string name="explore_recipes">Browse Today\'s Menu</string>
+    <string name="my_recipes_title">My Recipes</string>
+    <string name="empty_my_recipes_title">Your recipe shelf is empty</string>
+    <string name="empty_my_recipes_subtitle">Share your first signature dish with the bistro community</string>
+    <string name="create_first_recipe">Create Your First Recipe</string>
 
     <!-- Profile -->
-    <string name="modify_profile">Modifier le profil</string>
-    <string name="recipes_count">Recettes</string>
-    <string name="favorites_count">Favoris</string>
-    <string name="my_activity">Mon activité</string>
-    <string name="my_recipes">Mes recettes</string>
-    <string name="my_favorites">Mes favoris</string>
-    <string name="add_recipe_action">Ajouter une recette</string>
-    <string name="settings">Paramètres</string>
-    <string name="change_password">Changer le mot de passe</string>
-    <string name="notifications">Notifications</string>
-    <string name="logout">Se déconnecter</string>
+    <string name="profile_title">Chef Profile</string>
+    <string name="modify_profile">Edit Profile</string>
+    <string name="recipes_count">My Recipes</string>
+    <string name="favorites_count">Favorites</string>
+    <string name="my_activity">Kitchen Activity</string>
+    <string name="my_recipes">My Recipes</string>
+    <string name="my_favorites">My Favorites</string>
+    <string name="add_recipe_action">Add a New Recipe</string>
+    <string name="settings">Preferences</string>
+    <string name="change_password">Change Password</string>
+    <string name="notifications">Kitchen Reminders</string>
+    <string name="logout">Sign Out</string>
     <string name="zero">0</string>
+
+    <!-- Accessibility descriptions -->
+    <string name="cd_back">Go back</string>
+    <string name="cd_favorite">Toggle favorite</string>
+    <string name="cd_edit">Edit recipe</string>
+    <string name="cd_delete">Delete recipe</string>
+    <string name="cd_filter">Sort and filter recipes</string>
+    <string name="cd_recipe_photo">Recipe photo</string>
+    <string name="cd_app_logo">Le Petit Chef emblem</string>
 </resources>
